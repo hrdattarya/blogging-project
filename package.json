@@ -7,13 +7,16 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "start":"node index",
+    "start": "node index",
     "dev": "nodemon index"
   },
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.6",
+    "multer": "^2.5.0",
     "path": "^0.12.7"
   },
   "devDependencies": {

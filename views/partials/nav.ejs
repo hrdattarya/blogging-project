@@ -1,36 +1,24 @@
-<nav class="navbar md:navbar-expand bg-1">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Blogger</a>
-    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon" aria-hidden="true"></span>
-    </button>
-    <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
-      <div class="drawer-header">
-        <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-      </div>
-      <div class="drawer-body mb-2 md:mb-0">
-        <ul class="nav navbar-nav me-auto">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Add Blog</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">
-             Harsh Dattarya
-              <svg aria-hidden="true" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="m3 6 5 5 5-5" />
-              </svg>
-            </a>
-            <ul class="menu">
-              <li><a class="menu-item" href="#">log-out</a></li>
-             
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </dialog>
-  </div>
-</nav>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="site-brand" href="/">Blogger</a>
+    <div class="site-nav-links">
+      <a href="/">Home</a>
+      <% if (locals.user) { %>
+        <a href="/blog/add-new">Add Blog</a>
+        <details class="site-account">
+          <summary>Harsh Dattarya</summary>
+          <div class="site-dropdown">
+            <a href="/user/logout">Log out</a>
+          </div>
+        </details>
+      <% } else { %>
+        <a href="/user/signin">Sign in</a>
+        <a class="site-nav-primary" href="/user/signup">Create account</a>
+      <% } %>
+    </div>
+  </nav>
+</header>
+
+<% if (locals.error) { %>
+  <div class="site-alert" role="alert"><%= locals.error %></div>
+<% } %>

@@ -6,6 +6,20 @@
 </head>
 <body>
     <%- include("./partials/nav") %>
+    <main class="site-main">
+        <h1 class="site-page-title">Latest blogs</h1>
+        <div class="site-blog-grid">
+        <% blogs.forEach(blog => { %>
+            <article class="site-blog-card">
+                <img src="<%= blog.coverImage %>" class="site-blog-image" alt="<%= blog.title %>">
+                <div class="site-blog-content">
+                    <h2><%= blog.title %></h2>
+                    <a href="/blog/<%= blog._id %>" class="site-blog-link">Read blog</a>
+                </div>
+            </article>
+        <% }) %>
+        </div>
+    </main>
   <%- include("./partials/script") %>
     
 </body>
