@@ -6,7 +6,7 @@
       <% if (locals.user) { %>
         <a href="/blog/add-new">Add Blog</a>
         <details class="site-account">
-          <summary>Harsh Dattarya</summary>
+         <summary><%= locals.user.fullName %></summary>
           <div class="site-dropdown">
             <a href="/user/logout">Log out</a>
           </div>
