@@ -219,11 +219,123 @@
   .site-blog-link { color: var(--accent); font-weight: 600; text-decoration: none; }
   .site-blog-link:hover { text-decoration: underline; }
 
+  .site-post-main { width: min(840px, 100%); }
+  .site-post-header { margin-bottom: 24px; }
+  .site-post-eyebrow {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .site-post-header h1 {
+    margin: 0 0 18px;
+    font-size: clamp(30px, 6vw, 46px);
+    letter-spacing: -.045em;
+    line-height: 1.12;
+  }
+  .site-post-author { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+  .site-post-author-name {
+    padding: 4px 10px;
+    border: 1px solid #53675c;
+    border-radius: 999px;
+    color: #c4dece;
+    background: #293630;
+    font-weight: 600;
+  }
+  .site-avatar {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--surface-soft);
+  }
+  .site-post-cover {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    object-fit: cover;
+    background: var(--surface);
+  }
+  .site-post-body {
+    padding: 28px 2px 36px;
+    color: #cbd5ce;
+    font-size: 17px;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .site-comments {
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .site-comments-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .site-comments-heading h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+  .site-comment-count {
+    min-width: 26px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+  }
+  .site-comment-form {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .site-comment-form .site-field { width: 100%; }
+  .site-comment-label { color: #c9d4cd; font-weight: 600; }
+  .site-comment-form textarea {
+    min-height: 96px;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #3a4741;
+    border-radius: 8px;
+    color: var(--text);
+    background: #191f1d;
+    font: inherit;
+    resize: vertical;
+  }
+  .site-comment-form textarea:focus {
+    border-color: var(--accent);
+    outline: 3px solid #a3c4b322;
+  }
+  .site-comment-list { display: grid; }
+  .site-comment {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .site-comment-content h3 { margin: 1px 0 5px; font-size: 15px; font-weight: 600; }
+  .site-comment-content p {
+    margin: 0;
+    color: #c0cbc4;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
   @media (max-width: 560px) {
     .site-nav { padding: 12px 16px; gap: 12px; }
     .site-nav-links { gap: 2px; }
     .site-nav-links > a, .site-account summary { padding: 8px; font-size: 14px; }
     .site-main { padding: 28px 16px; }
     .site-form-card { padding: 24px 20px; }
+    .site-post-body { padding: 22px 0 28px; font-size: 16px; }
+    .site-post-cover { border-radius: 10px; }
   }
 </style>

@@ -8,29 +8,29 @@
 
 <body>
     <%- include("./partials/nav") %>
-    <main class="site-main">
-        <section class="site-form-card">
-            <h1>Create your account</h1>
-            <p class="site-form-intro">Join the Blogger community.</p>
-            <form class="site-form" action="/user/signup" method="POST">
-                <div class="site-field">
-                    <label for="fullName">Full name</label>
-                    <input type="text" id="fullName" name="fullName" aria-describedby="fullName">
-                </div>
-                <div class="site-field">
-                    <label for="email">Email address</label>
-                    <input type="email" name="email" id="email" aria-describedby="email">
-                </div>
-                <div class="site-field">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" aria-describedby="password">
-                </div>
-                <button type="submit" class="site-button">Create account</button>
-            </form>
-            <p class="site-form-footer">Already have an account? <a href="/user/signin">Sign in</a></p>
-        </section>
-    </main>
-            <%- include("./partials/script") %>
+        <main class="site-main">
+            <section class="site-form-card">
+                <h1>Create your account</h1>
+                <p class="site-form-intro">Join the Blogger community.</p>
+                <form class="site-form" action="/user/signup" method="POST">
+                    <div class="site-field">
+                        <label for="fullName">Full name</label>
+                        <input type="text" id="fullName" name="fullName" aria-describedby="fullName">
+                    </div>
+                    <div class="site-field">
+                        <label for="email">Email address</label>
+                        <input type="email" name="email" id="email" aria-describedby="email">
+                    </div>
+                    <div class="site-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" aria-describedby="password">
+                    </div>
+                    <button type="submit" class="site-button">Create account</button>
+                </form>
+                <p class="site-form-footer">Already have an account? <a href="/user/signin">Sign in</a></p>
+            </section>
+        </main>
+        <%- include("./partials/script") %>
 
 </body>
 

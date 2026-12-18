@@ -23,7 +23,7 @@ const userSchema=new Schema(
         },
         profileImageURL:{
             type:String,
-            default:"../public/images/default_user_image.jpg"
+            default:"/images/default_user_image.jpg"
         },
         role:{
             type:String,

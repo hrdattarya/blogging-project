@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <%- include("./partials/head") %>
+    <title><%= blog.title %> | Blogger</title>
+</head>
+<body>
+    <%- include("./partials/nav") %>
+    <main class="site-main site-post-main">
+        <article class="site-post">
+            <header class="site-post-header">
+                <p class="site-post-eyebrow">Blog post</p>
+                <h1><%= blog.title %></h1>
+                <div class="site-post-author">
+                    <% const authorImageURL = blog.createdBy.profileImageURL === "../public/images/default_user_image.jpg" ? "/images/default_user_image.jpg" : blog.createdBy.profileImageURL; %>
+                    <img src="<%= authorImageURL %>" alt="" class="site-avatar">
+                    <span class="site-post-author-name"><%= blog.createdBy.fullName %></span>
+                </div>
+            </header>
+            <img src="<%= blog.coverImage %>" alt="<%= blog.title %>" class="site-post-cover">
+            <div class="site-post-body"><%= blog.body %></div>
+        </article>
+
+        <section class="site-comments" aria-labelledby="comments-title">
+            <div class="site-comments-heading">
+                <h2 id="comments-title">Comments</h2>
+                <span class="site-comment-count"><%= comments.length %></span>
+            </div>
+            <% if (locals.user) { %>
+                <form class="site-comment-form" action="/blog/comment/<%= blog._id %>" method="POST">
+                    <label class="site-field" for="comment-content">
+                        <span class="site-comment-label">Join the conversation</span>
+                        <textarea id="comment-content" name="content" placeholder="Write a comment..." required></textarea>
+                    </label>
+                    <button class="site-button" type="submit">Post comment</button>
+                </form>
+            <% } %>
+            <div class="site-comment-list">
+        <% comments.forEach(comment => { %>
+                <article class="site-comment">
+                    <% const commentAuthorImageURL = comment.createdBy.profileImageURL === "../public/images/default_user_image.jpg" ? "/images/default_user_image.jpg" : comment.createdBy.profileImageURL; %>
+                    <img src="<%= commentAuthorImageURL %>" alt="" class="site-avatar">
+                    <div class="site-comment-content">
+                        <h3><%= comment.createdBy.fullName %></h3>
+                        <p><%= comment.content %></p>
+                    </div>
+                </article>
+        <% }) %>
+            </div>
+        </section>
+    </main>
+    <%- include("./partials/script") %>
+</body>
+</html>
